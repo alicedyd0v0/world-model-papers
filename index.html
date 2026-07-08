@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>世界模型与生成视频检测论文目录</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172026;
+      --muted: #5f6b72;
+      --line: #d9e0e4;
+      --paper: #f7f8f8;
+      --panel: #ffffff;
+      --accent: #176b5b;
+      --accent-2: #9a4f22;
+      --soft: #e8f2ef;
+      --warn: #fff4e8;
+      --shadow: 0 12px 30px rgba(23, 32, 38, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    header {
+      padding: 24px clamp(16px, 4vw, 48px);
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 40px);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    button, .button-link {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: white;
+    }
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px clamp(16px, 4vw, 48px) 48px;
+      display: grid;
+      grid-template-columns: minmax(280px, 390px) 1fr;
+      gap: 20px;
+    }
+    aside, section.detail, section.add-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    aside {
+      align-self: start;
+      position: sticky;
+      top: 104px;
+      max-height: calc(100vh - 128px);
+      overflow: auto;
+    }
+    .filters {
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      min-height: 38px;
+      padding: 8px 10px;
+      font: inherit;
+      background: white;
+      color: var(--ink);
+    }
+    textarea { min-height: 118px; resize: vertical; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      font-size: 13px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      background: var(--soft);
+      color: var(--accent);
+      border: 1px solid #cfe4dd;
+    }
+    .paper-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .paper-list li {
+      border-bottom: 1px solid var(--line);
+    }
+    .paper-list a {
+      display: block;
+      padding: 13px 16px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .paper-list a:hover, .paper-list a.active {
+      background: var(--soft);
+    }
+    .paper-title {
+      font-weight: 680;
+      line-height: 1.35;
+    }
+    .paper-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    section.detail {
+      min-height: 560px;
+      padding: clamp(18px, 3vw, 32px);
+    }
+    .detail h2 {
+      font-size: clamp(24px, 3.5vw, 42px);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: 0;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 20px;
+    }
+    .fact {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fbfcfc;
+      min-height: 74px;
+    }
+    .fact strong {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .summary {
+      font-size: 16px;
+      white-space: pre-line;
+    }
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+    .tag {
+      font-size: 12px;
+      color: var(--accent-2);
+      background: var(--warn);
+      border: 1px solid #f3dcc3;
+      border-radius: 999px;
+      padding: 4px 9px;
+    }
+    section.add-panel {
+      margin-top: 20px;
+      padding: clamp(18px, 3vw, 26px);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    label span { color: var(--ink); font-weight: 650; }
+    .notice {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--accent);
+      font-size: 14px;
+      display: none;
+    }
+    .empty {
+      color: var(--muted);
+      padding: 20px;
+    }
+    @media (max-width: 860px) {
+      header { position: static; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .actions { justify-content: flex-start; }
+      main { grid-template-columns: 1fr; }
+      aside { position: static; max-height: none; }
+      .detail-grid, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div>
+        <h1>世界模型与生成视频检测论文目录</h1>
+        <div class="meta">偏重视频生成、可交互仿真、驾驶/机器人视频世界模型，共 <span id="count"></span> 篇</div>
+      </div>
+      <div class="actions">
+        <a class="button-link" href="paper_catalog.txt">打开文本目录</a>
+        <button id="exportBtn" type="button">导出新增记录</button>
+        <button id="clearBtn" type="button">清空新增记录</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <div class="filters">
+        <input id="search" type="search" placeholder="搜索标题、作者、方向">
+        <div class="chips" id="chips"></div>
+      </div>
+      <ol class="paper-list" id="paperList"></ol>
+    </aside>
+
+    <div>
+      <section class="detail" id="detail"></section>
+
+      <section class="add-panel" id="add">
+        <h2>新增论文</h2>
+        <p class="meta">GitHub Pages 是静态托管；这里新增的论文会保存在当前浏览器，可用“导出新增记录”备份，默认不会自动写回 GitHub 仓库。</p>
+        <form id="paperForm" class="form-grid">
+          <label><span>论文标题</span><input name="title" required></label>
+          <label><span>作者</span><input name="authors"></label>
+          <label><span>年份</span><input name="year" inputmode="numeric"></label>
+          <label><span>会议/期刊/发表状态</span><input name="venue"></label>
+          <label><span>方向标签</span><input name="tags" placeholder="例如：机器人, JEPA, 自动驾驶"></label>
+          <label><span>论文链接</span><input name="url" type="url" placeholder="https://"></label>
+          <label><span>本地 PDF</span><input name="pdf" type="file" accept="application/pdf"></label>
+          <label class="full"><span>主要工作和贡献</span><textarea name="summary" required></textarea></label>
+          <div class="full actions">
+            <button class="primary" type="submit">保存到本地目录</button>
+            <button type="reset">重置</button>
+          </div>
+        </form>
+        <div class="notice" id="notice"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const basePapers = [
+      {
+        id: "world-models-2018",
+        title: "World Models / Recurrent World Models Facilitate Policy Evolution",
+        authors: "David Ha, Jürgen Schmidhuber",
+        year: "2018",
+        venue: "NeurIPS 2018（oral）",
+        url: "https://arxiv.org/abs/1803.10122",
+        tags: ["经典", "强化学习", "潜空间"],
+        summary: "该文把智能体拆成视觉编码器 V、记忆/动力学模型 M 和控制器 C：VAE 将高维图像压缩到潜变量，MDN-RNN 预测潜在状态的时间演化，轻量控制器基于潜在状态输出动作。\n\n它的重要贡献是证明智能体可以先无监督地学习环境压缩表征与动态，再在“梦境”中训练策略，并把策略迁移回真实环境。它把世界模型从抽象概念落到了可复现实验框架上，也开启了后续 Dreamer、PlaNet、Genie 等工作对潜空间想象和仿真的系统探索。"
+      },
+      {
+        id: "planet-2019",
+        title: "Learning Latent Dynamics for Planning from Pixels (PlaNet)",
+        authors: "Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha, Honglak Lee, James Davidson",
+        year: "2019",
+        venue: "ICML 2019",
+        url: "https://arxiv.org/abs/1811.04551",
+        tags: ["经典", "规划", "视觉控制"],
+        summary: "PlaNet 面向从像素输入进行连续控制，提出在潜空间中学习带随机和确定性转移成分的动态模型，并用模型预测控制进行在线规划。\n\n关键贡献是 RSSM 结构和 latent overshooting 训练目标，使模型不仅重构当前观测，也更好地预测多步未来奖励和状态。相比直接在像素空间做预测，PlaNet 强调只在紧凑潜空间中规划，从而提升样本效率。"
+      },
+      {
+        id: "dreamer-2020",
+        title: "Dream to Control: Learning Behaviors by Latent Imagination (Dreamer)",
+        authors: "Danijar Hafner, Timothy Lillicrap, Jimmy Ba, Mohammad Norouzi",
+        year: "2020",
+        venue: "ICLR 2020",
+        url: "https://arxiv.org/abs/1912.01603",
+        tags: ["经典", "潜空间想象", "强化学习"],
+        summary: "Dreamer 将 PlaNet 的潜动态模型与可微的 actor-critic 学习结合起来，不再每一步都依赖在线轨迹优化，而是在学到的潜在世界中想象未来轨迹，并通过价值函数把梯度回传到策略。\n\n它把世界模型从“用于规划的模型”推进为“用于策略学习的数据生成器和梯度路径”，在图像输入长时序控制中展示了更好的样本效率和计算效率。"
+      },
+      {
+        id: "muzero-2020",
+        title: "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)",
+        authors: "Julian Schrittwieser 等",
+        year: "2020",
+        venue: "Nature 2020",
+        url: "https://arxiv.org/abs/1911.08265",
+        tags: ["经典", "树搜索", "任务相关模型"],
+        summary: "MuZero 将树搜索与学习到的动态模型结合，在不直接知道环境规则的情况下掌握 Atari、围棋、国际象棋和将棋。\n\n与追求像素级未来重构的世界模型不同，MuZero 只学习对规划最有用的量：奖励、价值和策略先验。它说明世界模型不必忠实复原世界全部细节，只要能支持有效决策。"
+      },
+      {
+        id: "iris-2022",
+        title: "Transformers are Sample-Efficient World Models (IRIS)",
+        authors: "Vincent Micheli, Eloi Alonso, François Fleuret",
+        year: "2022",
+        venue: "ICLR 2023（notable top 5%）",
+        url: "https://arxiv.org/abs/2209.00588",
+        tags: ["Transformer", "Atari", "样本效率"],
+        summary: "IRIS 使用离散自编码器把游戏画面转为 token，再用自回归 Transformer 学习世界动态，并在该模型中训练智能体。\n\n它把 Transformer 序列建模能力引入样本高效的世界模型强化学习，在 Atari 100k 设置中用约两小时游戏经验达到强性能。该文说明，当环境被离散化为可预测 token 序列后，语言模型式自回归建模可以成为世界模型的一条有力路线。"
+      },
+      {
+        id: "dreamerv3-2023",
+        title: "Mastering Diverse Domains through World Models (DreamerV3)",
+        authors: "Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, Timothy Lillicrap",
+        year: "2023",
+        venue: "arXiv 预印本 / DeepMind 项目论文（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2301.04104",
+        tags: ["Dreamer", "跨域", "Minecraft"],
+        summary: "DreamerV3 关注跨任务、跨领域的通用强化学习配置，目标是避免每换一个环境就大量调参。\n\n它延续 Dreamer 的潜空间想象范式，并通过归一化、损失平衡和变换等稳健训练技术，使同一套超参数可覆盖 150 多个任务。尤其值得注意的是，它在 Minecraft 中从零开始收集钻石，展示了世界模型在稀疏奖励、长时序开放世界任务中的潜力。"
+      },
+      {
+        id: "predictive-coding-2023",
+        title: "World Models and Predictive Coding for Cognitive and Developmental Robotics",
+        authors: "Tadahiro Taniguchi 等",
+        year: "2023",
+        venue: "Advanced Robotics 2023",
+        url: "https://arxiv.org/abs/2301.05832",
+        tags: ["机器人", "预测编码", "综述"],
+        summary: "这是一篇面向认知与发展机器人学的综述/观点论文，把 AI 中的世界模型与神经科学中的预测编码、自由能原理和主动推断联系起来。\n\n它强调机器人需要在与物理和社会环境互动中持续学习内部模型，而不是只在静态数据集上训练感知模块。论文系统讨论了符号、语言、社会交互、身体约束与长周期发展学习之间的缺口。"
+      },
+      {
+        id: "gaia1-2023",
+        title: "GAIA-1: A Generative World Model for Autonomous Driving",
+        authors: "Anthony Hu 等",
+        year: "2023",
+        venue: "Wayve Technical Report / arXiv（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2309.17080",
+        tags: ["自动驾驶", "生成式", "多模态"],
+        summary: "GAIA-1 将自动驾驶世界建模表述为多模态序列生成问题，使用视频、文本和动作输入生成可控驾驶场景。\n\n它通过离散 token 表示和序列预测来学习道路几何、场景动态、车辆动作和语义条件之间的关系，使模型不仅预测未来帧，还能在文本与 ego action 控制下生成不同可能结果。",
+        detection: "检测驾驶生成视频时，可检查道路几何、车辆相对运动、ego action、文本条件和未来帧之间是否一致。长尾交通情形中，生成模型容易在远处目标、遮挡恢复和车道拓扑连续性上露出破绽。"
+      },
+      {
+        id: "sora-world-simulator-2024",
+        title: "Video generation models as world simulators (Sora Technical Report)",
+        authors: "Tim Brooks, Bill Peebles, Connor Holmes, Will DePue, Yufei Guo 等",
+        year: "2024",
+        venue: "OpenAI Technical Report（未查到正式会议或期刊版本）",
+        url: "https://openai.com/research/video-generation-models-as-world-simulators",
+        tags: ["视频生成", "Sora", "世界模拟器"],
+        summary: "Sora 技术报告把大规模视频生成模型明确放在世界模拟器框架下讨论：视频被切成时空 patch，模型在多种分辨率、时长和宽高比的数据上学习生成，能够在文本条件下生成长达一分钟级别的视频片段。\n\n它的关键意义不是单个算法细节，而是提出通用视频生成器可能通过规模化学习到某种物理、空间和交互规律的命题。",
+        detection: "不要只看单帧伪影，要关注世界模拟失败：物体身份跨镜头漂移、接触关系不守恒、遮挡后状态不一致、反射/阴影/光照随时间不闭合，以及文本语义与视觉事件的因果顺序不一致。"
+      },
+      {
+        id: "unisim-2023",
+        title: "Learning Interactive Real-World Simulators (UniSim)",
+        authors: "Sherry Yang, Yilun Du, Kamyar Ghasemipour, Jonathan Tompson, Leslie Kaelbling, Dale Schuurmans, Pieter Abbeel",
+        year: "2023",
+        venue: "arXiv 预印本（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2310.06114",
+        tags: ["视频生成", "交互仿真", "机器人"],
+        summary: "UniSim 探索用生成模型学习可交互真实世界模拟器。它把不同来源的数据组合起来：图像数据提供物体丰富性，机器人数据提供动作-结果密集对应，导航数据提供运动和空间变化。\n\n模型能从静态场景出发模拟高层指令或低层控制带来的视觉变化，并可用模拟经验训练视觉语言策略和低层 RL 策略。",
+        detection: "重点建模动作条件与视觉结果的对应关系。例如给定“开抽屉”动作后，手、把手、抽屉、遮挡边界和内部物体是否同步变化。"
+      },
+      {
+        id: "drivedreamer-2023",
+        title: "DriveDreamer: Towards Real-world-driven World Models for Autonomous Driving",
+        authors: "Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jiagang Zhu, Jiwen Lu",
+        year: "2023",
+        venue: "arXiv 预印本（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2309.09777",
+        tags: ["视频生成", "自动驾驶", "扩散模型"],
+        summary: "DriveDreamer 是较早从真实驾驶场景出发构建扩散式驾驶世界模型的工作。它采用两阶段训练：先学习结构化交通约束，再学习未来状态预测。\n\n该文把世界模型落到真实驾驶视频生成，强调 road layout、车辆行为、语义结构与时序预测之间的耦合。",
+        detection: "驾驶视频检测可重点检查车道线、目标运动、道路拓扑、多车交互、交通灯状态和 ego-motion 是否互相一致。"
+      },
+      {
+        id: "drivedreamer2-2024",
+        title: "DriveDreamer-2: LLM-Enhanced World Models for Diverse Driving Video Generation",
+        authors: "Guosheng Zhao, Xiaofeng Wang, Zheng Zhu, Xinze Chen, Guan Huang, Xiaoyi Bao, Xingang Wang",
+        year: "2024",
+        venue: "arXiv 预印本（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2403.06845",
+        tags: ["视频生成", "自动驾驶", "LLM"],
+        summary: "DriveDreamer-2 引入 LLM 接口，把用户查询转成 agent trajectories，再生成符合交通规则的 HDMap，最后通过统一多视角模型生成时空一致的驾驶视频。\n\n它面向用户自定义、罕见且可控的驾驶场景，并证明合成视频可提升 3D 检测和跟踪等下游感知任务。",
+        detection: "检测不能只依赖低级纹理伪影。更有价值的线索是语言意图、轨迹、地图、相机视角和最终像素之间的全链路一致性。"
+      },
+      {
+        id: "vista-2024",
+        title: "Vista: A Generalizable Driving World Model with High Fidelity and Versatile Controllability",
+        authors: "Shenyuan Gao, Jiazhi Yang, Li Chen, Kashyap Chitta, Yihang Qiu, Andreas Geiger, Jun Zhang, Hongyang Li",
+        year: "2024",
+        venue: "NeurIPS 2024",
+        url: "https://arxiv.org/abs/2405.17398",
+        tags: ["视频生成", "自动驾驶", "多控制"],
+        summary: "Vista 聚焦驾驶世界模型的泛化、高保真和多样控制能力。它引入面向运动实例和结构信息的损失，并通过 latent replacement 注入历史帧先验，改善长时 rollout 的一致性。\n\n控制方面，它支持从高层命令/目标点到低层轨迹、角度和速度的多种条件。",
+        detection: "可检查运动实例细节、道路结构、历史帧一致性、长程 rollout 稳定性和控制条件遵循度，尤其是历史帧结构是否被后续帧正确继承。"
+      },
+      {
+        id: "phyworld-2024",
+        title: "How Far is Video Generation from World Model: A Physical Law Perspective",
+        authors: "Bingyi Kang, Yang Yue, Rui Lu, Zhijie Lin, Yang Zhao, Kaixin Wang, Gao Huang, Jiashi Feng",
+        year: "2024",
+        venue: "ICML 2025",
+        url: "https://arxiv.org/abs/2411.02385",
+        tags: ["视频生成", "物理规律", "检测启发"],
+        summary: "该文直接评估视频生成模型距离真正世界模型还有多远，特别从物理规律角度测试扩散视频模型。\n\n作者构建确定性经典力学控制的 2D 视频测试床，考察分布内、分布外和组合泛化。结果显示模型在分布内可近乎完美，但 OOD 场景失败，更多表现为基于相似样本的案例泛化，而非抽象出通用物理规则。",
+        detection: "这是生成视频检测最值得优先读的论文之一。可以把物理规律作为监督信号或评测协议，重点看 OOD 物理、组合场景、速度/质量/碰撞守恒、运动轨迹是否符合可解释规律。"
+      },
+      {
+        id: "videoworld-2025",
+        title: "VideoWorld: Exploring Knowledge Learning from Unlabeled Videos",
+        authors: "Zhongwei Ren, Yunchao Wei, Xun Guo, Yao Zhao, Bingyi Kang, Jiashi Feng, Xiaojie Jin",
+        year: "2025",
+        venue: "arXiv 预印本（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2501.09781",
+        tags: ["视频生成", "无标注视频", "规则学习"],
+        summary: "VideoWorld 探索深度生成模型是否能仅从无标注视频中学习复杂知识。它训练自回归视频生成模型，并在视频围棋和机器人控制任务上测试知识习得能力。\n\n论文提出 Latent Dynamics Model 作为关键组件，强调视觉变化表征对规则、推理和规划能力的影响。",
+        detection: "如果生成器开始学习规则与规划，检测应转向规则一致性验证：动作是否合法、状态转移是否违反隐含规则、长期目标是否与局部变化一致。"
+      },
+      {
+        id: "cosmos-2025",
+        title: "Cosmos World Foundation Model Platform for Physical AI",
+        authors: "NVIDIA Cosmos team",
+        year: "2025",
+        venue: "NVIDIA Technical Report / arXiv（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2501.03575",
+        tags: ["视频生成", "Physical AI", "开源模型"],
+        summary: "Cosmos 将世界基础模型定位为可为 Physical AI 定制的通用世界模型平台，包含视频数据整理管线、预训练世界基础模型、后训练示例和视频 tokenizer，并开源模型和工具。\n\n它强调机器人、自动驾驶等物理 AI 需要自身数字孪生和世界数字孪生，而视频生成世界模型是训练和评测这些系统的重要基础设施。",
+        detection: "开放权重会扩大合成视频来源。检测研究可利用 Cosmos 类模型构建可控训练集，系统改变动作、相机、材质、光照和场景复杂度，分析检测器是否只学到模型特定伪影。"
+      },
+      {
+        id: "cosmos-drive-dreams-2025",
+        title: "Cosmos-Drive-Dreams: Scalable Synthetic Driving Data Generation with World Foundation Models",
+        authors: "Xuanchi Ren 等",
+        year: "2025",
+        venue: "NVIDIA Technical Report / arXiv（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2506.09042",
+        tags: ["视频生成", "自动驾驶", "多视角"],
+        summary: "Cosmos-Drive-Dreams 基于 Cosmos-Drive 构建可扩展合成驾驶数据生成管线，目标是生成高保真、多视角、时空一致且可控的长尾驾驶场景。\n\n论文展示生成数据可缓解长尾分布问题，并提升 3D 车道检测、3D 目标检测和驾驶策略学习等下游任务。",
+        detection: "多视角一致性是检测的重要入口。真实多摄像头驾驶数据在同一车辆、道路边界、遮挡关系和时间戳上应满足几何约束；生成模型即使单视角逼真，也可能在跨视角同步和三维一致性上出错。"
+      },
+      {
+        id: "cosmos3-2026",
+        title: "Cosmos 3: Omnimodal World Models for Physical AI",
+        authors: "NVIDIA Cosmos team",
+        year: "2026",
+        venue: "NVIDIA Technical Report / arXiv（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2606.02800",
+        tags: ["视频生成", "多模态", "动作模型"],
+        summary: "Cosmos 3 是面向 Physical AI 的全模态世界模型，统一处理和生成语言、图像、视频、音频和动作序列。\n\n它用 mixture-of-transformers 架构把视觉语言模型、视频生成器、世界模拟器和 world-action model 放到同一框架下，代表了 2026 年世界模型向视频、动作和多模态生成/理解统一骨干的趋势。",
+        detection: "随着模型进入全模态，检测也应从单视频真实性扩展到跨模态一致性：音画同步、动作-视频一致、语言描述-事件一致、物理接触声与画面接触是否同步。"
+      },
+      {
+        id: "efficient-video-world-models-2026",
+        title: "Video Generation Models as World Models: Efficient Paradigms, Architectures and Algorithms",
+        authors: "Muyang He, Hanzhong Guo, Junxiong Lin, Yizhou Yu",
+        year: "2026",
+        venue: "arXiv 预印本综述（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2603.28489",
+        tags: ["视频生成", "综述", "效率"],
+        summary: "这篇综述把视频生成模型作为世界模型来整理，重点讨论效率问题：高质量世界模拟必须处理长时空依赖，但视频建模计算代价很高。\n\n论文从高效建模范式、网络架构和推理算法三条线给出分类，并将效率与自动驾驶、具身智能、游戏模拟等交互应用连接起来。",
+        detection: "效率优化常会带来可检测痕迹，例如局部细节一致但全局事件漂移，缓存或分块推理导致的片段边界不连续，长视频生成中的误差累积。"
+      },
+      {
+        id: "tdmpc2-2024",
+        title: "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+        authors: "Nicklas Hansen, Hao Su, Xiaolong Wang",
+        year: "2023/2024",
+        venue: "ICLR 2024",
+        url: "https://arxiv.org/abs/2310.16828",
+        tags: ["连续控制", "规模化", "规划"],
+        summary: "TD-MPC2 延续 TD-MPC 的 decoder-free 隐式世界模型路线，在潜空间中做局部轨迹优化并结合时序差分学习。\n\n它在 104 个在线 RL 任务上使用统一超参数取得强结果，并训练了一个 317M 参数的多任务智能体覆盖 80 个任务、多种 embodiment 和动作空间，说明世界模型可以通过模型和数据规模扩展为较通用的连续控制智能体。"
+      },
+      {
+        id: "genie-2024",
+        title: "Genie: Generative Interactive Environments",
+        authors: "Jake Bruce 等",
+        year: "2024",
+        venue: "Google DeepMind Technical Report / arXiv（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2402.15391",
+        tags: ["交互环境", "生成式", "基础世界模型"],
+        summary: "Genie 使用未标注互联网视频训练，可由文本、图像、照片或草图提示生成可交互虚拟世界。\n\n其结构包括时空视频 tokenizer、自回归动态模型和潜在动作模型，在没有真实动作标签的情况下学习可控动作空间。它把世界模型从智能体内部规划模型扩展为可被人和智能体交互的生成环境。"
+      },
+      {
+        id: "survey-2025",
+        title: "Understanding World or Predicting Future? A Comprehensive Survey of World Models",
+        authors: "Jingtao Ding 等",
+        year: "2024/2025",
+        venue: "ACM Computing Surveys 2025；arXiv 为 extended version",
+        url: "https://arxiv.org/abs/2411.14499",
+        tags: ["综述", "分类框架", "多模态"],
+        summary: "这篇综述把世界模型研究分成两类核心功能：理解当前世界机制的内部表征，以及预测未来状态以支持模拟和决策。\n\n它系统整理了多模态大模型、视频生成、自动驾驶、机器人和社会模拟等领域中世界模型概念的使用方式，并指出评测、可控性、因果性、长期一致性和实际部署之间的主要挑战。"
+      },
+      {
+        id: "vjepa2-2025",
+        title: "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+        authors: "Mido Assran 等",
+        year: "2025",
+        venue: "Meta AI Technical Report / arXiv（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2506.09985",
+        tags: ["JEPA", "视频", "机器人"],
+        summary: "V-JEPA 2 先在超过百万小时级互联网视频/图像数据上进行无动作自监督预训练，再用少量机器人轨迹后训练 action-conditioned world model。\n\n模型在视频理解、动作预测和视频问答上取得强表现，并通过 V-JEPA 2-AC 在不同实验室的 Franka 机械臂上实现基于图像目标的零样本 pick-and-place。它连接了大规模视频理解和机器人控制。"
+      },
+      {
+        id: "value-guided-jepa-2026",
+        title: "Value-guided action planning with JEPA world models",
+        authors: "Matthieu Destrade, Oumayma Bounou, Quentin Le Lidec, Jean Ponce, Yann LeCun",
+        year: "2025/2026",
+        venue: "World Modeling Workshop 2026, Mila / arXiv（Workshop poster）",
+        url: "https://arxiv.org/abs/2601.00844",
+        tags: ["JEPA", "规划", "价值函数"],
+        summary: "该文关注 JEPA 世界模型如何真正支持动作规划。作者把目标条件价值函数的负值塑造成状态嵌入之间的距离或准距离，使潜空间几何与 reaching cost 对齐。\n\n这样，在潜空间中做规划时，距离不只是表征相似度，也携带到达目标的代价信息。贡献在于为 JEPA 的可规划性提供训练约束。"
+      },
+      {
+        id: "leworldmodel-2026",
+        title: "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels",
+        authors: "Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, Randall Balestriero",
+        year: "2026",
+        venue: "arXiv 预印本（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2603.19312",
+        tags: ["JEPA", "端到端", "稳定训练"],
+        summary: "LeWorldModel 面向 JEPA 训练稳定性的核心痛点：以往方法常依赖 EMA、预训练编码器、多项损失或辅助监督来避免坍塌。\n\n该文提出从原始像素端到端稳定训练的 JEPA，只用下一嵌入预测损失和高斯潜变量正则两类损失，并显著减少可调超参数。它把 JEPA 世界模型往小而稳、可端到端训练、可快速规划的方向推进。"
+      },
+      {
+        id: "playworld-2026",
+        title: "PlayWorld: Learning Robot World Models from Autonomous Play",
+        authors: "Tenny Yin 等",
+        year: "2026",
+        venue: "arXiv 预印本（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2603.09030",
+        tags: ["机器人", "自主交互", "视频预测"],
+        summary: "PlayWorld 针对机器人视频世界模型缺少真实物理交互数据的问题，提出由机器人自主 play 收集数据来训练 action-conditioned video world model。\n\n与依赖人类成功示范的数据不同，自主 play 能覆盖失败、碰撞、接触和长尾物理交互，因此更适合学习 manipulation 中关键的物体动力学。论文展示该模型可用于失败预测、策略评估，并在世界模型中进行 RL 后提升真实部署成功率。"
+      },
+      {
+        id: "vjepa21-2026",
+        title: "V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning",
+        authors: "Lorenzo Mur-Labadia 等",
+        year: "2026",
+        venue: "arXiv 预印本（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2603.14482",
+        tags: ["JEPA", "密集特征", "视频"],
+        summary: "V-JEPA 2.1 进一步强化视频自监督模型的密集表征能力，在保留全局场景理解的同时提高空间结构、语义一致性和时间一致性。\n\n它引入 dense predictive loss、深层自监督、多模态 tokenizer 和规模化训练策略，使模型在 Ego4D、EPIC-KITCHENS、机器人抓取、导航、深度估计等任务上取得更强结果。对于世界模型研究，它说明具身规划需要密集、局部、时间稳定的特征。"
+      },
+      {
+        id: "latent-video-prediction-2026",
+        title: "Latent Video Prediction Learns Better World Models",
+        authors: "Ali J Alrasheed, Aryan Yazdan Parast, Basim Azam, James Bailey, Naveed Akhtar",
+        year: "2026",
+        venue: "arXiv 预印本（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2605.15618",
+        tags: ["评测", "视频", "鲁棒性"],
+        summary: "该文系统评估不同视频基础模型作为世界模型的鲁棒性。作者比较 V-JEPA 2.1、V-JEPA 2、VideoPrism 和 VideoMAEv2，从特征可分性、腐蚀鲁棒性、细粒度判别、遮挡鲁棒性和时间方向敏感性五个轴评估。\n\n结论支持潜空间预测路线：它们在噪声、遮挡、接触线索和时间箭头编码上更稳健。贡献在于把视频模型是否真的像世界模型转化为更具体的鲁棒性和物理线索评测。"
+      },
+      {
+        id: "robot-survey-2026",
+        title: "World Model for Robot Learning: A Comprehensive Survey",
+        authors: "Bohan Hou 等",
+        year: "2026",
+        venue: "arXiv 预印本（未查到正式会议或期刊版本）",
+        url: "https://arxiv.org/abs/2605.00080",
+        tags: ["机器人", "综述", "具身智能"],
+        summary: "这篇综述从机器人学习角度整理世界模型，覆盖模型与策略耦合、学习式仿真器、策略评估、数据生成、机器人视频世界模型、导航和自动驾驶等方向。\n\n它特别强调 foundation model 和大规模视频生成兴起后，机器人世界模型从用于想象 rollouts 的小模型走向可控、结构化、基础模型规模的仿真器。"
+      }
+    ];
+
+    const storageKey = "world-model-paper-library";
+    const $ = (id) => document.getElementById(id);
+
+    function slugify(text) {
+      return text.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || "new-paper";
+    }
+
+    function customPapers() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function allPapers() {
+      return [...basePapers, ...customPapers()];
+    }
+
+    function renderChips() {
+      const tags = [...new Set(allPapers().flatMap((paper) => paper.tags || []))].sort((a, b) => a.localeCompare(b, "zh-CN"));
+      $("chips").innerHTML = tags.map((tag) => `<button class="chip" type="button" data-tag="${tag}">${tag}</button>`).join("");
+      $("chips").querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $("search").value = btn.dataset.tag;
+          renderList();
+        });
+      });
+    }
+
+    function renderList() {
+      const query = $("search").value.trim().toLowerCase();
+      const papers = allPapers().filter((paper) => {
+        const haystack = [paper.title, paper.authors, paper.year, paper.venue, (paper.tags || []).join(" "), paper.summary].join(" ").toLowerCase();
+        return !query || haystack.includes(query);
+      });
+      $("count").textContent = allPapers().length;
+      if (!papers.length) {
+        $("paperList").innerHTML = `<div class="empty">没有匹配的论文。</div>`;
+        return;
+      }
+      $("paperList").innerHTML = papers.map((paper) => `
+        <li>
+          <a href="#${paper.id}" data-id="${paper.id}">
+            <div class="paper-title">${paper.title}</div>
+            <div class="paper-sub">${paper.year} · ${paper.venue}</div>
+          </a>
+        </li>
+      `).join("");
+      markActive();
+    }
+
+    function paperByHash() {
+      const id = decodeURIComponent(location.hash.replace(/^#/, "")) || basePapers[0].id;
+      return allPapers().find((paper) => paper.id === id) || allPapers()[0];
+    }
+
+    function renderDetail() {
+      const paper = paperByHash();
+      if (!paper) return;
+      document.title = `${paper.title} · 世界模型论文目录`;
+      $("detail").innerHTML = `
+        <h2>${paper.title}</h2>
+        <div class="tag-row">${(paper.tags || []).map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>
+        <div class="detail-grid">
+          <div class="fact"><strong>作者</strong>${paper.authors || "未填写"}</div>
+          <div class="fact"><strong>年份</strong>${paper.year || "未填写"}</div>
+          <div class="fact"><strong>会议/期刊/发表状态</strong>${paper.venue || "未填写"}</div>
+          <div class="fact"><strong>论文链接</strong>${paper.url ? `<a href="${paper.url}" target="_blank" rel="noreferrer">${paper.url}</a>` : "未填写"}</div>
+        </div>
+        <h3>主要工作和贡献</h3>
+        <div class="summary">${paper.summary || "未填写"}</div>
+        ${paper.detection ? `<h3>对生成视频检测的启发</h3><div class="summary">${paper.detection}</div>` : ""}
+        ${paper.pdfName ? `<p class="meta">已登记本地 PDF：${paper.pdfName}</p>` : ""}
+      `;
+      markActive();
+    }
+
+    function markActive() {
+      const active = paperByHash()?.id;
+      document.querySelectorAll(".paper-list a").forEach((a) => {
+        a.classList.toggle("active", a.dataset.id === active);
+      });
+    }
+
+    $("search").addEventListener("input", renderList);
+    window.addEventListener("hashchange", renderDetail);
+
+    $("paperForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const title = String(form.get("title") || "").trim();
+      const paper = {
+        id: `custom-${Date.now()}-${slugify(title)}`,
+        title,
+        authors: String(form.get("authors") || "").trim(),
+        year: String(form.get("year") || "").trim(),
+        venue: String(form.get("venue") || "").trim(),
+        url: String(form.get("url") || "").trim(),
+        tags: String(form.get("tags") || "").split(/[，,]/).map((tag) => tag.trim()).filter(Boolean),
+        summary: String(form.get("summary") || "").trim()
+      };
+      const pdf = event.currentTarget.elements.pdf.files[0];
+      if (pdf) paper.pdfName = pdf.name;
+      const next = [...customPapers(), paper];
+      localStorage.setItem(storageKey, JSON.stringify(next, null, 2));
+      event.currentTarget.reset();
+      $("notice").textContent = "已保存到本地浏览器目录。";
+      $("notice").style.display = "block";
+      renderChips();
+      renderList();
+      location.hash = paper.id;
+      renderDetail();
+    });
+
+    $("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(customPapers(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "world-model-custom-papers.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    $("clearBtn").addEventListener("click", () => {
+      if (confirm("确定清空通过网页新增的论文记录吗？内置目录不会被删除。")) {
+        localStorage.removeItem(storageKey);
+        renderChips();
+        renderList();
+        renderDetail();
+      }
+    });
+
+    renderChips();
+    renderList();
+    if (!location.hash) location.hash = basePapers[0].id;
+    renderDetail();
+  </script>
+</body>
+</html>

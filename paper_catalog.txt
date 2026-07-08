@@ -1,0 +1,264 @@
+世界模型相关论文目录与工作总结
+检索日期：2026-07-07
+
+说明：本目录混合收录少量经典奠基工作与近期成果，并按你的后续方向把重点调整到“视频生成式世界模型”和“生成视频检测可利用的线索”。本版已核对每篇论文截至 2026-07-07 可查到的正式会议/期刊/技术报告状态；有正式会议或期刊的写正式 venue，未查到正式发表的才标为“arXiv 预印本/技术报告/Workshop”。
+
+建议优先阅读路线：
+如果目标是结合世界模型做生成视频检测，建议先读 Sora 技术报告/综述、Genie、UniSim、DriveDreamer/DriveDreamer-2、Vista、Cosmos、VideoWorld，再读“How Far is Video Generation from World Model”和“Latent Video Prediction Learns Better World Models”。前一组帮助理解生成器如何建模视频世界，后一组更接近检测所需的评测维度：物理规律、长程一致性、时间箭头、遮挡鲁棒性、动作-结果一致性和多视角几何一致性。
+
+1. World Models / Recurrent World Models Facilitate Policy Evolution
+作者：David Ha, Jürgen Schmidhuber
+年份：2018
+收录：NeurIPS 2018（oral）
+链接：https://arxiv.org/abs/1803.10122
+主要工作与贡献：
+该文是现代“世界模型”讨论中最常被引用的奠基论文之一。它把智能体拆成视觉编码器 V、记忆/动力学模型 M 和控制器 C：VAE 将高维图像压缩到潜变量，MDN-RNN 预测潜在状态的时间演化，轻量控制器基于潜在状态输出动作。论文的重要贡献不是单个模块本身，而是证明智能体可以先无监督地学习环境压缩表征与动态，再在“梦境”中训练策略，并把策略迁移回真实环境。它把世界模型从抽象概念落到了可复现实验框架上，也开启了后续 Dreamer、PlaNet、Genie 等工作对“潜空间想象/仿真”的系统探索。
+
+2. Learning Latent Dynamics for Planning from Pixels (PlaNet)
+作者：Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha, Honglak Lee, James Davidson
+年份：2019
+收录：ICML 2019
+链接：https://arxiv.org/abs/1811.04551
+主要工作与贡献：
+PlaNet 面向从像素输入进行连续控制，提出在潜空间中学习带随机和确定性转移成分的动态模型，并用模型预测控制进行在线规划。它的关键是 RSSM 结构和 latent overshooting 训练目标，使模型不仅重构当前观测，也更好地预测多步未来奖励和状态。相比直接在像素空间做预测，PlaNet 强调只在紧凑潜空间中规划，从而提升样本效率。该文把“学一个可规划的潜在世界”从小型环境推进到更复杂的视觉控制任务，是 Dreamer 系列的重要前身。
+
+3. Dream to Control: Learning Behaviors by Latent Imagination (Dreamer)
+作者：Danijar Hafner, Timothy Lillicrap, Jimmy Ba, Mohammad Norouzi
+年份：2019/2020
+收录：ICLR 2020
+链接：https://arxiv.org/abs/1912.01603
+主要工作与贡献：
+Dreamer 将 PlaNet 的潜动态模型与可微的 actor-critic 学习结合起来，不再每一步都依赖在线轨迹优化，而是在学到的潜在世界中“想象”未来轨迹，并通过价值函数把梯度回传到策略。它展示了从图像输入学习长时序行为时，潜空间想象可以同时带来更高样本效率、更低计算开销和更强最终性能。Dreamer 的贡献在于把世界模型从“用于规划的模型”推进为“用于策略学习的数据生成器和梯度路径”，奠定了后续 DreamerV2/V3 的算法形态。
+
+4. Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)
+作者：Julian Schrittwieser 等
+年份：2019/2020
+收录：Nature 2020
+链接：https://arxiv.org/abs/1911.08265
+主要工作与贡献：
+MuZero 将树搜索与学习到的动态模型结合，在不直接知道环境规则的情况下掌握 Atari、围棋、国际象棋和将棋。与追求像素级未来重构的世界模型不同，MuZero 只学习对规划最有用的量：奖励、价值和策略先验。这使它成为“任务相关世界模型”的代表：模型不必忠实复原世界的全部细节，只要能支持有效决策。它对后续研究的启发是，世界模型的评价应与规划和控制能力绑定，而不仅是视觉预测误差。
+
+5. Transformers are Sample-Efficient World Models (IRIS)
+作者：Vincent Micheli, Eloi Alonso, François Fleuret
+年份：2022
+收录：ICLR 2023（notable top 5%）
+链接：https://arxiv.org/abs/2209.00588
+主要工作与贡献：
+IRIS 使用离散自编码器把游戏画面转为 token，再用自回归 Transformer 学习世界动态，并在该模型中训练智能体。它的核心贡献是把 Transformer 序列建模能力引入样本高效的世界模型强化学习，在 Atari 100k 设置中用约两小时游戏经验达到强性能。该文说明，当环境被离散化为可预测 token 序列后，语言模型式的自回归建模可以成为世界模型的一条有力路线。
+
+6. Mastering Diverse Domains through World Models (DreamerV3)
+作者：Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, Timothy Lillicrap
+年份：2023
+收录：arXiv 预印本 / DeepMind 项目论文（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2301.04104
+主要工作与贡献：
+DreamerV3 关注跨任务、跨领域的通用强化学习配置，目标是避免每换一个环境就大量调参。它延续 Dreamer 的潜空间想象范式，并通过归一化、损失平衡和变换等稳健训练技术，使同一套超参数可覆盖 150 多个任务。尤其值得注意的是，它在 Minecraft 中从零开始收集钻石，展示了世界模型在稀疏奖励、长时序开放世界任务中的潜力。该文的重要性在于把世界模型 RL 从“特定 benchmark 上高效”推进到“跨域可扩展、可复用配置”。
+
+7. World Models and Predictive Coding for Cognitive and Developmental Robotics: Frontiers and Challenges
+作者：Tadahiro Taniguchi 等
+年份：2023
+收录：Advanced Robotics 2023
+链接：https://arxiv.org/abs/2301.05832
+主要工作与贡献：
+这是一篇面向认知与发展机器人学的综述/观点论文，把 AI 中的世界模型与神经科学中的预测编码、自由能原理和主动推断联系起来。它强调机器人需要在与物理和社会环境互动中持续学习内部模型，而不是只在静态数据集上训练感知模块。论文的价值在于补足“世界模型如何成为持续学习、主动探索和具身认知基础”的理论视角，并系统讨论了符号、语言、社会交互、身体约束与长周期发展学习之间的缺口。
+
+8. GAIA-1: A Generative World Model for Autonomous Driving
+作者：Anthony Hu 等
+年份：2023
+收录：Wayve Technical Report / arXiv（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2309.17080
+主要工作与贡献：
+GAIA-1 将自动驾驶世界建模表述为多模态序列生成问题，使用视频、文本和动作输入生成可控驾驶场景。它通过离散 token 表示和序列预测来学习道路几何、场景动态、车辆动作和语义条件之间的关系。贡献在于把世界模型用于自动驾驶数据生成和闭环场景模拟，使模型不仅预测未来帧，还能在文本与 ego action 控制下生成不同可能结果。该方向对罕见场景、危险场景和长尾交通情形的仿真具有现实意义。
+
+9. TD-MPC2: Scalable, Robust World Models for Continuous Control
+作者：Nicklas Hansen, Hao Su, Xiaolong Wang
+年份：2023/2024
+收录：ICLR 2024
+链接：https://arxiv.org/abs/2310.16828
+主要工作与贡献：
+TD-MPC2 延续 TD-MPC 的 decoder-free 隐式世界模型路线，在潜空间中做局部轨迹优化并结合时序差分学习。它的贡献体现在规模化和鲁棒性：在 104 个在线 RL 任务上使用统一超参数取得强结果，并训练了一个 317M 参数的多任务智能体覆盖 80 个任务、多种 embodiment 和动作空间。该文说明世界模型不仅能服务小型控制任务，也可以通过模型和数据规模扩展为较通用的连续控制智能体。
+
+10. Genie: Generative Interactive Environments
+作者：Jake Bruce 等
+年份：2024
+收录：Google DeepMind Technical Report / arXiv（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2402.15391
+主要工作与贡献：
+Genie 是生成式交互环境方向的标志性工作，使用未标注互联网视频训练，可由文本、图像、照片或草图提示生成可交互虚拟世界。其结构包括时空视频 tokenizer、自回归动态模型和潜在动作模型，在没有真实动作标签的情况下学习可控动作空间。贡献在于把世界模型从“智能体内部规划模型”扩展为“可被人和智能体交互的生成环境”，并提出 foundation world model 的概念。它对游戏、仿真、机器人预训练和通用智能体训练都有启发。
+
+11. Understanding World or Predicting Future? A Comprehensive Survey of World Models
+作者：Jingtao Ding 等
+年份：2024/2025
+收录：ACM Computing Surveys 2025；arXiv 为 extended version
+链接：https://arxiv.org/abs/2411.14499
+主要工作与贡献：
+这篇综述把世界模型研究分成两类核心功能：理解当前世界机制的内部表征，以及预测未来状态以支持模拟和决策。它系统整理了多模态大模型、视频生成、自动驾驶、机器人和社会模拟等领域中“世界模型”概念的使用方式。贡献在于给快速膨胀的文献提供分类框架，并指出评测、可控性、因果性、长期一致性和实际部署之间的主要挑战。作为入门和选题地图，它比单篇算法论文更适合快速建立全局视野。
+
+12. V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+作者：Mido Assran 等
+年份：2025
+收录：Meta AI Technical Report / arXiv（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2506.09985
+主要工作与贡献：
+V-JEPA 2 是 JEPA 路线在视频世界模型上的重要推进。它先在超过百万小时级互联网视频/图像数据上进行无动作自监督预训练，再用少量机器人轨迹后训练 action-conditioned world model。模型在视频理解、动作预测和视频问答上取得强表现，并通过 V-JEPA 2-AC 在不同实验室的 Franka 机械臂上实现基于图像目标的零样本 pick-and-place。贡献在于证明大规模自监督视频表征可以被后训练为具备计划能力的物理世界模型，连接了视频理解和机器人控制。
+
+13. Value-guided action planning with JEPA world models
+作者：Matthieu Destrade, Oumayma Bounou, Quentin Le Lidec, Jean Ponce, Yann LeCun
+年份：2025/2026
+收录：World Modeling Workshop 2026, Mila / arXiv（Workshop poster）
+链接：https://arxiv.org/abs/2601.00844
+主要工作与贡献：
+该文关注 JEPA 世界模型如何真正支持动作规划。普通 JEPA 学到的表示未必天然适合搜索目标，因此作者把目标条件价值函数的负值塑造成状态嵌入之间的距离或准距离，使潜空间几何与 reaching cost 对齐。这样，在潜空间中做规划时，距离不只是表征相似度，也携带到达目标的代价信息。贡献在于为 JEPA 的“可规划性”提供训练约束，而不是只追求预测表征准确。
+
+14. LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels
+作者：Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, Randall Balestriero
+年份：2026
+收录：arXiv 预印本（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2603.19312
+主要工作与贡献：
+LeWorldModel 面向 JEPA 训练稳定性的核心痛点：以往方法常依赖 EMA、预训练编码器、多项损失或辅助监督来避免坍塌。该文提出从原始像素端到端稳定训练的 JEPA，只用下一嵌入预测损失和高斯潜变量正则两类损失，并显著减少可调超参数。它在 2D/3D 控制任务上保持竞争力，同时在规划速度上优于依赖大型基础模型的方案。该文的贡献是把 JEPA 世界模型往“小而稳、可端到端训练、可快速规划”的方向推进。
+
+15. PlayWorld: Learning Robot World Models from Autonomous Play
+作者：Tenny Yin 等
+年份：2026
+收录：arXiv 预印本（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2603.09030
+主要工作与贡献：
+PlayWorld 针对机器人视频世界模型缺少真实物理交互数据的问题，提出由机器人自主 play 收集数据来训练 action-conditioned video world model。与依赖人类成功示范的数据不同，自主 play 能覆盖失败、碰撞、接触和长尾物理交互，因此更适合学习 manipulation 中关键的物体动力学。论文展示该模型可用于失败预测、策略评估，并在世界模型中进行 RL 后提升真实部署成功率。贡献在于把世界模型数据源从“人类演示”转向可扩展的自主交互经验。
+
+16. V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning
+作者：Lorenzo Mur-Labadia 等
+年份：2026
+收录：arXiv 预印本（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2603.14482
+主要工作与贡献：
+V-JEPA 2.1 进一步强化视频自监督模型的密集表征能力，在保留全局场景理解的同时提高空间结构、语义一致性和时间一致性。它引入 dense predictive loss、深层自监督、多模态 tokenizer 和规模化训练策略，使模型在 Ego4D、EPIC-KITCHENS、机器人抓取、导航、深度估计等任务上取得更强结果。对于世界模型研究，它的价值在于说明“只会全局分类/问答”的视频表征还不够，具身规划需要密集、局部、时间稳定的特征。
+
+17. Latent Video Prediction Learns Better World Models
+作者：Ali J Alrasheed, Aryan Yazdan Parast, Basim Azam, James Bailey, Naveed Akhtar
+年份：2026
+收录：arXiv 预印本（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2605.15618
+主要工作与贡献：
+该文不是提出新控制算法，而是系统评估不同视频基础模型作为世界模型的鲁棒性。作者比较 V-JEPA 2.1、V-JEPA 2、VideoPrism 和 VideoMAEv2，从特征可分性、腐蚀鲁棒性、细粒度判别、遮挡鲁棒性和时间方向敏感性五个轴评估。结论支持潜空间预测路线：它们在噪声、遮挡、接触线索和时间箭头编码上更稳健。贡献在于把“视频模型是否真的像世界模型”转化为更具体的鲁棒性和物理线索评测，而不是只看 clean benchmark top-1。
+
+18. World Model for Robot Learning: A Comprehensive Survey
+作者：Bohan Hou 等
+年份：2026
+收录：arXiv 预印本（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2605.00080
+主要工作与贡献：
+这篇综述从机器人学习角度整理世界模型，覆盖模型与策略耦合、学习式仿真器、策略评估、数据生成、机器人视频世界模型、导航和自动驾驶等方向。它特别强调 foundation model 和大规模视频生成兴起后，机器人世界模型从“用于想象 rollouts 的小模型”走向“可控、结构化、基础模型规模的仿真器”。贡献在于为机器人方向读者提供了数据集、benchmark、评测协议和应用范式的整合视图，也适合作为 2026 年继续跟踪最新工作的入口。
+
+19. Video generation models as world simulators (Sora Technical Report)
+作者：Tim Brooks, Bill Peebles, Connor Holmes, Will DePue, Yufei Guo 等
+年份：2024
+收录：OpenAI Technical Report（未查到正式会议或期刊版本）
+链接：https://openai.com/research/video-generation-models-as-world-simulators
+主要工作与贡献：
+Sora 技术报告把大规模视频生成模型明确放在“世界模拟器”框架下讨论：视频被切成时空 patch，模型在多种分辨率、时长和宽高比的数据上学习生成，能够在文本条件下生成长达一分钟级别的视频片段。对世界模型研究而言，Sora 的关键意义不是单个算法细节，而是提出“通用视频生成器可能通过规模化学习到某种物理和空间规律”的命题。
+对生成视频检测的启发：
+检测时不应只看单帧伪影，而要关注世界模拟失败：物体身份跨镜头漂移、接触关系不守恒、遮挡后状态不一致、反射/阴影/光照随时间不闭合、远景几何和相机运动不匹配，以及文本语义与视觉事件的因果顺序不一致。
+
+20. Learning Interactive Real-World Simulators (UniSim)
+作者：Sherry Yang, Yilun Du, Kamyar Ghasemipour, Jonathan Tompson, Leslie Kaelbling, Dale Schuurmans, Pieter Abbeel
+年份：2023
+收录：arXiv 预印本（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2310.06114
+主要工作与贡献：
+UniSim 探索用生成模型学习可交互真实世界模拟器。它把不同来源的数据组合起来：图像数据提供物体丰富性，机器人数据提供动作-结果密集对应，导航数据提供运动和空间变化，从而让模型能从静态场景出发模拟高层指令或低层控制带来的视觉变化。论文还展示了用模拟经验训练视觉语言策略和低层 RL 策略，并零样本部署到真实世界。
+对生成视频检测的启发：
+UniSim 强调动作条件与视觉结果之间的对应关系。检测模型可以围绕“给定动作/指令后，视频变化是否合理”建模，例如开抽屉时手、把手、抽屉、遮挡边界和内部物体是否同步变化。
+
+21. DriveDreamer: Towards Real-world-driven World Models for Autonomous Driving
+作者：Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jiagang Zhu, Jiwen Lu
+年份：2023
+收录：arXiv 预印本（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2309.09777
+主要工作与贡献：
+DriveDreamer 是较早从真实驾驶场景出发构建扩散式驾驶世界模型的工作。它采用两阶段训练：先学习结构化交通约束，再学习未来状态预测，使生成视频同时具备真实感、交通结构约束和未来演化能力。该文把世界模型落到真实驾驶视频生成，强调 road layout、车辆行为、语义结构与时序预测之间的耦合。
+对生成视频检测的启发：
+驾驶视频检测可重点检查车道线、目标框运动、道路拓扑、多车交互、交通灯状态和 ego-motion 是否互相一致。生成视频常在远处车辆、边界线连续性和多目标相对速度上暴露世界模型缺陷。
+
+22. DriveDreamer-2: LLM-Enhanced World Models for Diverse Driving Video Generation
+作者：Guosheng Zhao, Xiaofeng Wang, Zheng Zhu, Xinze Chen, Guan Huang, Xiaoyi Bao, Xingang Wang
+年份：2024
+收录：arXiv 预印本（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2403.06845
+主要工作与贡献：
+DriveDreamer-2 在 DriveDreamer 基础上引入 LLM 接口，把用户查询转成 agent trajectories，再生成符合交通规则的 HDMap，最后通过统一多视角模型生成时空一致的驾驶视频。它的目标是生成用户自定义、罕见且可控的驾驶场景，并证明合成视频可提升 3D 检测和跟踪等下游感知任务。
+对生成视频检测的启发：
+这类模型会让生成视频更可控、更贴近真实长尾场景，因此检测不能只依赖低级纹理伪影。更有价值的线索是语言意图、轨迹、地图、相机视角和最终像素之间的全链路一致性。
+
+23. Vista: A Generalizable Driving World Model with High Fidelity and Versatile Controllability
+作者：Shenyuan Gao, Jiazhi Yang, Li Chen, Kashyap Chitta, Yihang Qiu, Andreas Geiger, Jun Zhang, Hongyang Li
+年份：2024
+收录：NeurIPS 2024
+链接：https://arxiv.org/abs/2405.17398
+主要工作与贡献：
+Vista 聚焦驾驶世界模型的泛化、高保真和多样控制能力。它引入面向运动实例和结构信息的损失，并通过 latent replacement 注入历史帧先验，改善长时 rollout 的一致性。控制方面，它支持从高层命令/目标点到低层轨迹、角度和速度的多种条件。实验显示 Vista 在 FID/FVD 和人类比较中优于多个驾驶世界模型和通用视频生成器。
+对生成视频检测的启发：
+Vista 的改进点也提示了检测点：运动实例细节、道路结构、历史帧一致性、长程 rollout 稳定性和控制条件遵循度。检测器可以显式比较历史帧中的结构是否被后续帧正确继承。
+
+24. VideoWorld: Exploring Knowledge Learning from Unlabeled Videos
+作者：Zhongwei Ren, Yunchao Wei, Xun Guo, Yao Zhao, Bingyi Kang, Jiashi Feng, Xiaojie Jin
+年份：2025
+收录：arXiv 预印本（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2501.09781
+主要工作与贡献：
+VideoWorld 探索深度生成模型是否能仅从无标注视频中学习复杂知识。它训练自回归视频生成模型，并在视频围棋和机器人控制任务上测试知识习得能力。论文提出 Latent Dynamics Model 作为关键组件，强调视觉变化表征对规则、推理和规划能力的影响。模型在 Video-GoBench 和机器人任务中表现出一定规则学习和泛化能力。
+对生成视频检测的启发：
+若视频生成器开始学习规则与规划，检测应转向更难的“规则一致性验证”：例如动作是否合法、状态转移是否违反隐含规则、长期目标是否与局部变化一致。这比传统频域/纹理检测更贴近世界模型。
+
+25. Cosmos World Foundation Model Platform for Physical AI
+作者：NVIDIA Cosmos team
+年份：2025
+收录：NVIDIA Technical Report / arXiv（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2501.03575
+主要工作与贡献：
+Cosmos 将世界基础模型定位为可为 Physical AI 定制的通用世界模型平台，包含视频数据整理管线、预训练世界基础模型、后训练示例和视频 tokenizer，并开源模型和工具。它强调机器人、自动驾驶等物理 AI 需要“自身数字孪生”和“世界数字孪生”，而视频生成世界模型是训练和评测这些系统的重要基础设施。
+对生成视频检测的启发：
+开放权重和工具会扩大合成视频来源，也会让生成分布更丰富。检测研究可利用 Cosmos 类模型构建可控训练集，系统改变动作、相机、材质、光照和场景复杂度，分析检测器是否只学到模型特定伪影。
+
+26. Cosmos-Drive-Dreams: Scalable Synthetic Driving Data Generation with World Foundation Models
+作者：Xuanchi Ren 等
+年份：2025
+收录：NVIDIA Technical Report / arXiv（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2506.09042
+主要工作与贡献：
+Cosmos-Drive-Dreams 基于 Cosmos-Drive 构建可扩展合成驾驶数据生成管线，目标是生成高保真、多视角、时空一致且可控的长尾驾驶场景。论文展示生成数据可缓解长尾分布问题，并提升 3D 车道检测、3D 目标检测和驾驶策略学习等下游任务。
+对生成视频检测的启发：
+多视角一致性是检测的重要入口。真实多摄像头驾驶数据在同一车辆、道路边界、遮挡关系和时间戳上应满足几何约束；生成模型即使单视角逼真，也可能在跨视角同步和三维一致性上出错。
+
+27. Cosmos 3: Omnimodal World Models for Physical AI
+作者：NVIDIA Cosmos team
+年份：2026
+收录：NVIDIA Technical Report / arXiv（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2606.02800
+主要工作与贡献：
+Cosmos 3 是面向 Physical AI 的全模态世界模型，统一处理和生成语言、图像、视频、音频和动作序列。它用 mixture-of-transformers 架构把视觉语言模型、视频生成器、世界模拟器和 world-action model 放到同一框架下，并开放代码、权重、合成数据和评测资源。该工作代表了 2026 年世界模型向“视频 + 动作 + 多模态生成/理解统一骨干”的趋势。
+对生成视频检测的启发：
+随着模型进入全模态，检测也应从单视频真实性扩展到跨模态一致性：音画同步、动作-视频一致、语言描述-事件一致、物理接触声与画面接触是否同步等都可成为检测特征。
+
+28. How Far is Video Generation from World Model: A Physical Law Perspective
+作者：Bingyi Kang, Yang Yue, Rui Lu, Zhijie Lin, Yang Zhao, Kaixin Wang, Gao Huang, Jiashi Feng
+年份：2024
+收录：ICML 2025
+链接：https://arxiv.org/abs/2411.02385
+主要工作与贡献：
+该文直接评估视频生成模型距离真正世界模型还有多远，特别从物理规律角度测试扩散视频模型。作者构建确定性经典力学控制的 2D 视频测试床，考察 in-distribution、out-of-distribution 和组合泛化。结果显示模型在分布内可近乎完美，但 OOD 场景失败，更多表现为基于相似样本的案例泛化，而非抽象出通用物理规则。
+对生成视频检测的启发：
+这是生成视频检测最值得优先读的论文之一。它说明检测器可以把物理规律作为监督信号或评测协议，重点看 OOD 物理、组合场景、速度/质量/碰撞守恒、运动轨迹是否符合可解释规律。
+
+29. Video Generation Models as World Models: Efficient Paradigms, Architectures and Algorithms
+作者：Muyang He, Hanzhong Guo, Junxiong Lin, Yizhou Yu
+年份：2026
+收录：arXiv 预印本综述（未查到正式会议或期刊版本）
+链接：https://arxiv.org/abs/2603.28489
+主要工作与贡献：
+这篇综述把视频生成模型作为世界模型来整理，重点讨论效率问题：高质量世界模拟必须处理长时空依赖，但视频建模计算代价很高。论文从高效建模范式、网络架构和推理算法三条线给出分类，并将效率与自动驾驶、具身智能、游戏模拟等交互应用连接起来。
+对生成视频检测的启发：
+效率优化常会带来可检测痕迹，例如低秩/稀疏时空建模导致的局部细节一致但全局事件漂移，缓存或分块推理导致的片段边界不连续，长视频生成中的误差累积。检测方法可以有意识地寻找这些由高效生成机制带来的结构性伪影。
+
+总体脉络：
+经典路线从 Ha & Schmidhuber 的 V-M-C 模块化世界模型出发，经 PlaNet/Dreamer 发展为潜空间动态建模与想象式策略学习，再由 MuZero 展示“只预测决策相关量”的任务相关模型。若面向生成视频检测，更应关注近年的视频路线：Sora/Genie/UniSim 把视频生成器推向可交互世界模拟器；DriveDreamer/Vista/Cosmos-Drive 把驾驶视频生成变成可控、多视角、长尾场景合成；V-JEPA/VideoWorld/Cosmos 代表潜表示、动作和多模态统一建模；物理规律和鲁棒性评测论文则为检测任务提供更直接的特征设计依据。当前最值得转化为检测特征的问题包括长期一致性、可控性、物理真实性、动作-结果一致性、多视角几何一致性、音画/文视跨模态一致性，以及不同生成器架构带来的结构性伪影。
